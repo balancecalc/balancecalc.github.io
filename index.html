@@ -210,6 +210,10 @@ body{background-image:none;background:var(--bg)}
 .chip:active{transform:scale(.94)}
 .toast:not(.hidden){animation:up .25s ease}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.inp{display:block;max-width:100%;min-width:0}
+.inp[type=date],.inp[type=month]{-webkit-appearance:none;appearance:none;text-align:left;line-height:40px}
+.sheet-b{padding:16px 18px}
+.inp::-webkit-date-and-time-value{text-align:left}
 </style>
 </head>
 <body>
@@ -369,7 +373,7 @@ const firebaseConfig = {
 };
 /* ====== 2. 只允許這個帳號 ====== */
 const ALLOWED_EMAIL = "eniwww83@gmail.com";
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.5.1";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence }
