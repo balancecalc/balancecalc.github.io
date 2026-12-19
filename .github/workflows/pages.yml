@@ -1,0 +1,36 @@
+name: 發布網站
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 組合網站檔案
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core >/dev/null
+          rsvg-convert -w 180 -h 180 icon.svg -o _site/icon-180.png
+          rsvg-convert -w 512 -h 512 icon.svg -o _site/icon-512.png
+          V=$(grep -o 'APP_VERSION = "[^"]*"' index.html | cut -d'"' -f2)
+          echo "{\"version\":\"$V\"}" > _site/version.json
+          cat > _site/manifest.json <<'EOF'
+          {"name":"餘額自算","short_name":"餘額自算","start_url":"./","display":"standalone","background_color":"#fbeecb","theme_color":"#fbeecb","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+          EOF
+          ls -la _site
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4
