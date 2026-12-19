@@ -214,6 +214,19 @@ body{background-image:none;background:var(--bg)}
 .inp[type=date],.inp[type=month]{-webkit-appearance:none;appearance:none;text-align:left;line-height:40px}
 .sheet-b{padding:16px 18px}
 .inp::-webkit-date-and-time-value{text-align:left}
+.c-butter .card-h{background:var(--butter)}
+.plan .it .chkp{width:var(--ic);height:var(--ic);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plan .it .chkp i{width:18px;height:18px;border:2px solid var(--ink);border-radius:3px;background:#fff;display:block}
+.plan .it.on .chkp i{background:var(--purple);box-shadow:inset 0 0 0 3px #fff}
+.plan .it.off .n,.plan .it.off .a{opacity:.45;text-decoration:line-through}
+.plan .ok{width:26px;height:26px;font-size:15px;font-weight:800;color:#7a5bb5}
+.plan .del{width:26px;height:26px;color:#b9ae9c;font-size:14px}
+.trial{margin-top:6px;border:2px solid var(--ink);border-radius:3px;background:var(--butter)}
+.trial div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px 8px calc(var(--ic) + 10px);font-size:14px;white-space:nowrap}
+.trial div+div{border-top:1.5px dashed var(--ink)}
+.trial b{font-weight:800}
+@keyframes tilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.hero .lbl svg{animation:tilt 2s ease-in-out infinite;transform-origin:50% 80%}
 </style>
 </head>
 <body>
@@ -221,6 +234,10 @@ body{background-image:none;background:var(--bg)}
 <!-- 手繪小元素 -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <!-- 原創小黑貓 -->
+    <symbol id="d-kitty" viewBox="0 0 24 24"><path d="M4 21c-1.2-4-1-8 1-11L4 3l5 3.2c2-.9 4-.9 6 0L20 3l-1 7c2 3 2.2 7 1 11z" fill="#262626"/><circle cx="9" cy="14" r="1.6" fill="#fdf5dd"/><circle cx="15" cy="14" r="1.6" fill="#fdf5dd"/><path d="M11 17.3q1 1 2 0" fill="none" stroke="#fdf5dd" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="6.8" cy="17" rx="1.4" ry=".8" fill="#eba8cf"/><ellipse cx="17.2" cy="17" rx="1.4" ry=".8" fill="#eba8cf"/></symbol>
+    <!-- 便條 -->
+    <symbol id="d-note" viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3" fill="#fff" stroke="#2f2f2f" stroke-width="2.4"/><path d="M13 13h14M13 19h14M13 25h8" stroke="#2f2f2f" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <!-- 閃閃 -->
     <symbol id="d-spark" viewBox="0 0 24 24"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="#fff" stroke="#2f2f2f" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <!-- 錢包臉 -->
@@ -313,7 +330,7 @@ body{background-image:none;background:var(--bg)}
   </div>
 
   <div class="hero">
-    <div class="bar"><span class="lbl"><svg width="16" height="16"><use href="#d-spark"/></svg>目前餘額</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <div class="bar"><span class="lbl"><svg width="20" height="20"><use href="#d-kitty"/></svg>目前餘額</span><i class="dots"><b></b><b></b><b></b></i></div>
     <div class="hb">
     <div class="amt" id="vBalance">—</div>
     <div class="row">
@@ -338,6 +355,14 @@ body{background-image:none;background:var(--bg)}
     <div class="list" id="itemList"></div>
   </div>
 
+  <div class="card c-butter">
+    <div class="card-h">
+      <h2><svg class="dd"><use href="#d-note"/></svg><span class="label">預計消費試算</span></h2>
+      <span class="bar-r"><button class="icon-btn" id="btnPlan" title="新增預計消費"><svg><use href="#d-plus"/></svg></button><i class="dots"><b></b><b></b><b></b></i></span>
+    </div>
+    <div class="list plan" id="planList"></div>
+  </div>
+
   <div class="card c-purple">
     <div class="card-h">
       <h2><svg class="dd"><use href="#d-star"/></svg><span class="label l2">紀錄</span></h2>
@@ -353,7 +378,7 @@ body{background-image:none;background:var(--bg)}
 <!-- 面板 -->
 <div class="mask hidden" id="mask">
   <div class="sheet">
-    <div class="sheet-h"><h3><svg><use href="#d-spark"/></svg><span id="sheetTitle"></span></h3><button class="icon-btn" id="sheetClose" style="font-size:20px">✕</button></div>
+    <div class="sheet-h"><h3><svg><use href="#d-kitty"/></svg><span id="sheetTitle"></span></h3><button class="icon-btn" id="sheetClose" style="font-size:20px">✕</button></div>
     <div class="sheet-b" id="sheetBody"></div>
     <div class="sheet-f"><button class="btn btn-line" id="sheetCancel">取消</button><button class="btn btn-main" id="sheetSave">儲存</button></div>
   </div>
@@ -373,7 +398,7 @@ const firebaseConfig = {
 };
 /* ====== 2. 只允許這個帳號 ====== */
 const ALLOWED_EMAIL = "eniwww83@gmail.com";
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.6.0";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence }
@@ -509,6 +534,13 @@ function render(){
     ? items.map((i, k) => `<div class="it"><span class="n"><i class="dot"></i>${esc(i.name)}</span><span class="a">${money(Number(i.amount) || 0)}</span></div>`).join("")
       + `<div class="sum"><span>合計</span><span>${money(monthly)}</span></div>`
     : `<div class="empty"><svg><use href="#d-pencil"/></svg>還沒有扣款項目，點鉛筆新增</div>`;
+
+  const plans = data.plans || [];
+  const planSum = plans.filter(p => p.on !== false).reduce((a, p) => a + (Number(p.amount) || 0), 0);
+  $("planList").innerHTML = (plans.length
+    ? plans.map(p => `<div class="it ${p.on === false ? "off" : "on"}"><button class="chkp" data-tg="${p.id}" title="計入試算"><i></i></button><span class="n">${esc(p.name)}</span><span class="a">${money(Number(p.amount) || 0)}</span><button class="icon-btn ok" data-pay="${p.id}" title="已付款，轉為支出">✓</button><button class="icon-btn del" data-pdel="${p.id}" title="刪除">✕</button></div>`).join("")
+    : `<div class="empty"><svg><use href="#d-note"/></svg>還沒有預計消費，點＋新增</div>`)
+    + `<div class="trial"><div><span>試算後餘額</span><b>${money(balance - planSum)}</b></div><div><span>${+nm.split("-")[1]}/1 扣款後試算</span><b>${money(balance - planSum - monthly)}</b></div></div>`;
 
   const rows = [
     ...(data.ledger || []).map(l => ({ kind: "auto", sort: l.month + "-01", title: `${ymLabel(l.month)}固定扣款`, sub: (l.items || []).map(i => `${i.name} ${money(i.amount)}`).join("、") || "無項目", amt: -(Number(l.total) || 0) })),
@@ -648,6 +680,30 @@ function openAdjust(sign = -1){
 $("btnAdjust").onclick = () => openAdjust(-1);
 $("btnOut").onclick = () => openAdjust(-1);
 $("btnIn").onclick = () => openAdjust(1);
+
+/* 預計消費試算 */
+$("planList").onclick = async e => {
+  const t = e.target.closest("[data-tg],[data-pay],[data-pdel]"); if (!t) return;
+  const plans = (data.plans || []).map(x => ({ ...x }));
+  if (t.dataset.tg) { const p = plans.find(x => x.id === t.dataset.tg); p.on = p.on === false; return save({ plans }); }
+  if (t.dataset.pdel) { if (!confirm("刪除這筆預計消費？")) return; return save({ plans: plans.filter(x => x.id !== t.dataset.pdel) }, "已刪除"); }
+  const p = plans.find(x => x.id === t.dataset.pay);
+  if (!confirm(`「${p.name}」已付款？會轉成一筆支出並從餘額扣掉。`)) return;
+  return save({ plans: plans.filter(x => x.id !== p.id), adjust: [...(data.adjust || []), { id: uid(), amount: -Math.abs(Number(p.amount) || 0), note: p.name, date: todayStr() }] }, "已轉為支出");
+};
+$("btnPlan").onclick = () => {
+  if (!data) return openSetup(true);
+  openSheet("新增預計消費", `
+    <div class="fld"><label>項目</label><input class="inp" id="pName" placeholder="例如：機票、換手機"></div>
+    <div class="fld"><label>預計金額</label><input class="inp" id="pAmt" type="number" inputmode="numeric" placeholder="金額"></div>
+    <div class="hint">只用來試算，不會真的扣錢。付款後按 ✓ 會轉成一筆支出。</div>
+  `, () => {
+    const amount = Math.abs(Number($("pAmt").value)), name = $("pName").value.trim();
+    if (!name || !amount) { toast("請輸入項目和金額"); return false; }
+    return save({ plans: [...(data.plans || []), { id: uid(), name, amount, on: true }] }, "已加入試算");
+  });
+  setTimeout(() => $("pName").focus(), 250);
+};
 
 /* ---------- 跨日、回到前景時重新檢查；主畫面 App 自動抓新版 ---------- */
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (data) { render(); autoDeduct(); } checkUpdate(); } });
